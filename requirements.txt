@@ -11,5 +11,6 @@ numpy
 joblib
 gunicorn
 werkzeug==2.0.3
-dtreeviz==1.3.1
-graphviz==0.19.1
+
+dtreeviz==1.2.0
+graphviz==0.17
