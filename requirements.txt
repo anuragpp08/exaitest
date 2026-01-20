@@ -12,5 +12,5 @@ joblib
 gunicorn
 werkzeug==2.0.3
 
-dtreeviz==1.2.0
-graphviz==0.17
+dtreeviz==1.3.7
+graphviz==0.16
