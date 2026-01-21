@@ -77,11 +77,19 @@ multi_explainer = ClassifierExplainer(
 # --------------------
 clas_dash = ExplainerDashboard(
     clas_explainer,
+    tabs=[
+        "importances",
+        "shap",
+        "whatif",
+        "predictions",
+        "individual_predictions",
+    ],
     title="Classifier Explainer: Predicting survival on the Titanic",
     server=app,
     url_base_pathname="/classifier/",
     header_hide_selector=True,
 )
+
 
 reg_dash = ExplainerDashboard(
     reg_explainer,
@@ -92,11 +100,18 @@ reg_dash = ExplainerDashboard(
 
 multi_dash = ExplainerDashboard(
     multi_explainer,
+    tabs=[
+        "importances",
+        "shap",
+        "whatif",
+        "predictions",
+        "individual_predictions",
+    ],
     title="Multiclass Explainer: Predicting departure port",
     server=app,
     url_base_pathname="/multiclass/",
-    shap_interaction=False,   # 🔥 KEY FIX
 )
+
 
 custom_dash = ExplainerDashboard(
     clas_explainer,
