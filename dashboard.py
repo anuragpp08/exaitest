@@ -67,7 +67,9 @@ multi_explainer = ClassifierExplainer(
     cats=["Sex", "Deck"],
     descriptions=feature_descriptions,
     labels=["Queenstown", "Southampton", "Cherbourg"],
+    shap_interaction=False,   # 🔥 KEY FIX
 )
+
 
 
 # --------------------
