@@ -35,6 +35,7 @@ clas_explainer = ClassifierExplainer(
     cats=["Sex", "Deck", "Embarked"],
     descriptions=feature_descriptions,
     labels=["Not survived", "Survived"],
+    model_output="logodds",   # 🔥 CRITICAL FIX
 )
 
 
@@ -67,8 +68,9 @@ multi_explainer = ClassifierExplainer(
     cats=["Sex", "Deck"],
     descriptions=feature_descriptions,
     labels=["Queenstown", "Southampton", "Cherbourg"],
-
+    model_output="logodds",
 )
+
 
 
 
