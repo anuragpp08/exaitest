@@ -67,7 +67,7 @@ multi_explainer = ClassifierExplainer(
     cats=["Sex", "Deck"],
     descriptions=feature_descriptions,
     labels=["Queenstown", "Southampton", "Cherbourg"],
-    shap_interaction=False,   # 🔥 KEY FIX
+
 )
 
 
@@ -95,6 +95,7 @@ multi_dash = ExplainerDashboard(
     title="Multiclass Explainer: Predicting departure port",
     server=app,
     url_base_pathname="/multiclass/",
+    shap_interaction=False,   # 🔥 KEY FIX
 )
 
 custom_dash = ExplainerDashboard(
