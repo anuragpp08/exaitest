@@ -29,4 +29,7 @@ COPY . .
 EXPOSE 10000
 
 # Start the app
-CMD ["gunicorn", "dashboard:server", "--bind", "0.0.0.0:10000"]
+CMD ["gunicorn", "dashboard:server", \
+     "--bind", "0.0.0.0:10000", \
+     "--workers", "1", \
+     "--timeout", "180"]

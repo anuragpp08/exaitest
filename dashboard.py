@@ -78,8 +78,9 @@ multi_explainer = ClassifierExplainer(
 clas_dash = ExplainerDashboard(
     clas_explainer,
     tabs=[
+        "model_summary",
         "importances",
-        "shap",
+        "contributions",
         "whatif",
         "predictions",
         "individual_predictions",
@@ -101,8 +102,9 @@ reg_dash = ExplainerDashboard(
 multi_dash = ExplainerDashboard(
     multi_explainer,
     tabs=[
+        "model_summary",
         "importances",
-        "shap",
+        "contributions",
         "whatif",
         "predictions",
         "individual_predictions",
@@ -111,6 +113,7 @@ multi_dash = ExplainerDashboard(
     server=app,
     url_base_pathname="/multiclass/",
 )
+
 
 
 custom_dash = ExplainerDashboard(
