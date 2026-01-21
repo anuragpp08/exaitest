@@ -30,9 +30,9 @@ clas_explainer = ClassifierExplainer(
     cats=["Sex", "Deck", "Embarked"],
     descriptions=feature_descriptions,
     labels=["Not survived", "Survived"],
-    shap=False,                 # 🔥 FINAL FIX
-    shap_interaction=False
+    shap=False               # ✅ ONLY THIS
 )
+
 
 clas_dashboard = ExplainerDashboard(
     clas_explainer,
@@ -74,7 +74,7 @@ multi_explainer = ClassifierExplainer(
     descriptions=feature_descriptions,
     labels=["Queenstown", "Southampton", "Cherbourg"],
     shap=False,                 # 🔥 FINAL FIX
-    shap_interaction=False
+
 )
 
 multi_dashboard = ExplainerDashboard(
