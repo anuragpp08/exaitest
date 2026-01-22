@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ExAI-Titanic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            background-image: url(back.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .content {
+            flex: 1;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.37);
+            color: white;
+
+            border-bottom: 1px solid rgba(128, 209, 227, 0.814);
+        }
+
+        header button {
+            margin-left: 10px;
+            padding: 8px 14px;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            border: 1px solid wheat;
+            background: rgba(234, 234, 234, 0.323);
+            color: rgb(226, 226, 226);
+            border-radius: 5px;
+        }
+
+        /* MAIN CARDS */
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            margin: 80px 0;
+        }
+
+        .infor {
+            margin: 80px 0;
+            margin: 40px auto;
+            width: 80%;
+            padding: 30px;
+            font-size: 20px;
+            color: antiquewhite;
+            text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.548);
+            letter-spacing: 1.8px;
+            line-height: 25px;
+            background: rgba(60, 60, 60, 0.286);
+
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+
+            font-size: 18px;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.367);
+            border-left: 2px solid rgba(255, 255, 255, 0.576);
+            border-top: 2px solid rgba(255, 255, 255, 0.541);
+            /* box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); */
+        }
+
+        .card {
+
+            backdrop-filter: blur(10px);
+            width: 460px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.367);
+            border-left: 2px solid rgba(255, 255, 255, 0.576);
+            border-top: 2px solid rgba(255, 255, 255, 0.541);
+            text-align: center;
+            /* font-size: 20px; */
+            color: antiquewhite;
+            text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.548);
+            letter-spacing: 1.8px;
+            line-height: 25px;
+            background: rgba(60, 60, 60, 0.286);
+
+            height: 50vh;
+
+        }
+
+        .card img {
+            width: 90%;
+            border: 5px solid rgba(54, 54, 54, 0.435);
+            margin-top: 10px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .card h2 {
+            margin: 15px 0;
+        }
+
+        .card button {
+            margin: 6px;
+            margin-top: 25px;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            border: 1px solid wheat;
+            background: rgba(234, 234, 234, 0.323);
+            color: rgb(0, 0, 0);
+
+        }
+
+        /* LEARN MORE SECTION */
+        #learnMoreSection1 {
+            display: none;
+            margin: 40px auto;
+            width: 80%;
+            font-size: 20px;
+            color: antiquewhite;
+            text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.548);
+            letter-spacing: 1.8px;
+            line-height: 25px;
+            background: rgba(60, 60, 60, 0.286);
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.367);
+            border-left: 2px solid rgba(255, 255, 255, 0.576);
+            border-top: 2px solid rgba(255, 255, 255, 0.541);
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+
+            /* box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); */
+        }
+
+        #learnMoreSection2 {
+            display: none;
+            margin: 40px auto;
+            width: 80%;
+            padding: 30px;
+            font-size: 20px;
+            color: antiquewhite;
+            text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.548);
+            letter-spacing: 1.8px;
+            line-height: 25px;
+            background: rgba(60, 60, 60, 0.286);
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.367);
+            border-left: 2px solid rgba(255, 255, 255, 0.576);
+            border-top: 2px solid rgba(255, 255, 255, 0.541);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+
+        }
+
+        #learnMoreSection3 {
+            display: none;
+            margin: 40px auto;
+            width: 80%;
+            padding: 30px;
+            font-size: 20px;
+            color: antiquewhite;
+            text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.548);
+            letter-spacing: 1.8px;
+            line-height: 25px;
+            background: rgba(60, 60, 60, 0.286);
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.367);
+            border-left: 2px solid rgba(255, 255, 255, 0.576);
+            border-top: 2px solid rgba(255, 255, 255, 0.541);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+
+        }
+
+        /* MODAL + BLUR */
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: rgba(255, 255, 255, 0.502);
+            backdrop-filter: blur(10px);
+            width: 60%;
+            padding: 30px;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #11111162;
+            backdrop-filter: blur(10px);
+            color: white;
+            margin-top: 50px;
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>ExAI-Titanic</h2>
+        <div>
+            <button onclick="openModal('info')">Info</button>
+            <a href="https://github.com/anuragpp08/EXAI-Titanic" target="_blank"><button>GitHub</button></a>
+        </div>
+    </header>
+    <main class="content">
+        <div class="infor">
+            <p>
+                ExAI is a python package that makes it easy to quickly build an interactive dashboard that
+                explains the inner workings of a fitted machine learning model. This allows you to open up the 'black
+                box' and show customers, managers, stakeholders, regulators (and yourself) exactly how the machine
+                learning algorithm generates its predictions. <br> <br> You can explore model performance, feature
+                importances,
+                feature contributions (SHAP values), what-if scenarios, (partial) dependences, feature interactions,
+                individual predictions, permutation importances and even individual decision trees. All interactively.
+                All with a minimum amount of code. <br> <br>
+                Works with all scikit-learn compatible models, including XGBoost, Catboost and LightGBM.
+                Due to the modular design, it is also really easy to design your own custom dashboards, such as the
+                custom example below.
+            </p>
+        </div>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://picsum.photos/300/200?1">
+                <h2>Classifier Dashboard</h2>
+                <p>Predicting the probability of surviving the titanic. Showing the full default dashboard.
+
+                </p>
+                <button onclick="openModal('code')">Show Code</button>
+                <button onclick="showLearnMore1()">Learn More</button>
+                <a href="classifier/"><button>Proceed</button></a>
+            </div>
+
+            <div class="card">
+                <img src="https://picsum.photos/300/200?2">
+                <h2>Regression Dashboard</h2>
+                <p>Predicting the fare paid for a ticket on the titanic. Showing the full default dashboard.
+
+
+                </p>
+                <button onclick="openModal2('code')">Show Code</button>
+                <button onclick="showLearnMore2()">Learn More</button>
+                <a href="regression/"><button>Proceed</button></a>
+            </div>
+
+            <div class="card">
+                <img src="https://picsum.photos/300/200?3">
+                <h2>Multiclass Dashboard</h2>
+                <p>Predicting the departure port for passengers on the titanic. Showing the full dashboard.
+
+                </p>
+                <button onclick="openModal3('code')">Show Code</button>
+                <button onclick="showLearnMore3()">Learn More</button>
+                <a href="multiclass/"><button>Proceed</button></a>
+            </div>
+        </div>
+
+        <!-- LEARN MORE -->
+        <div id="learnMoreSection1">
+            <h2>Classification</h2><br>
+            <hr><br>
+            <p>
+                Classification is a machine learning task where the model predicts a category or class label from a
+                fixed set of options. The output is discrete, such as Yes/No or Pass/Fail. <br> In this project,
+                classification is used to predict whether a Titanic passenger survived or not. The model learns patterns
+                from features like age, gender, and passenger class. <br> Classification models are widely used in
+                decision-making systems. Explainability helps understand why a particular class was predicted.
+            </p><br>
+            <hr><br>
+            <h3>What our Classifier Dashboard shows: </h3>
+            <br>
+            <ol style="list-style-position: inside;">
+                <li>Why the model thinks a passenger survived or died</li><br>
+                <li>Which features mattered most</li><br>
+                <li>How changing inputs changes survival chances</li><br>
+            </ol>
+
+
+
+
+
+        </div>
+        <div id="learnMoreSection2">
+            <h2>Regression</h2><br>
+            <hr><br>
+            <p>Regression is a machine learning technique used to predict a continuous numerical value. Unlike
+                classification, the output is not a category but a number. <br> In this project, regression is used to
+                predict the ticket fare paid by a passenger. The model analyzes how different features influence the
+                predicted value. Regression models are important in finance, pricing, and forecasting. <br><br>
+                Explainability shows how each feature increases or decreases the final value.
+            </p><br>
+            <hr><br>
+            <h3>What our Regression Dashboard explains: </h3>
+            <br>
+            <ol style="list-style-position: inside;">
+                <li>Which features increase or decrease fare</li><br>
+                <li>How strongly each feature affects price</li><br>
+                <li>Why two passengers paid different amounts</li><br>
+            </ol>
+        </div>
+        <div id="learnMoreSection3">
+            <h2>Multiclass classification</h2><br>
+            <hr><br>
+            <p>
+                Multiclass classification is a type of classification where the model chooses one class from more than
+                two possible categories. <br> In this project, it predicts the port from which a passenger boarded the
+                Titanic. The model compares multiple classes simultaneously before making a decision. <br>This makes the
+                problem more complex than binary classification. Explainability is crucial to understand why one class
+                was selected over others and how feature interactions affect the outcome.
+            </p><br>
+            <hr><br>
+            <h3>What our Multiclass Dashboard shows: </h3>
+            <br>
+            <ol style="list-style-position: inside;">
+                <li>How Fare + PassengerClass together influence the port</li><br>
+                <li>Feature interactions (not just single features)</li><br>
+                <li>Why a passenger is classified into one port and not others</li><br>
+            </ol>
+        </div>
+
+        <!-- MODAL -->
+        <div class="overlay" id="overlay">
+            <div class="modal">
+                <span class="close-btn" onclick="closeModal()">❌</span>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        © 2026 | Designed by Team no. __
+    </footer>
+
+    <script>
+        function openModal(type) {
+            const overlay = document.getElementById("overlay");
+            const content = document.getElementById("modalContent");
+
+            if (type === "info") {
+                content.innerHTML = `
+        <h3>Application Information</h3><hr><br><br>
+        <p>In a lot of organizations, especially governmental, also  in private sector, it is becoming more and more important to be able to explain the inner workings of your machine learning algorithms.<br><br> Customers have to some extent a right to an explanation why they received a certain prediction, and more and more internal and external regulators require it. With recent innovations in explainable AI (e.g. SHAP values) the old black box trope is no longer valid, but it can still take quite a bit of data wrangling and plot manipulation to get the explanations out of a model.<br><br> This library aims to make this easy.</p>
+      `;
+            } else {
+                content.innerHTML = `
+        <h3>Code needed for this Classifier Dashboard
+</h3><hr><br><br>
+        <pre>
+from sklearn.ensemble import RandomForestClassifier
+from exai import ClassifierExplainer, ExAI
+from exai.datasets import titanic_survive, feature_descriptions
+
+X_train, y_train, X_test, y_test = titanic_survive()
+model = RandomForestClassifier(n_estimators=50, max_depth=10).fit(X_train, y_train)
+
+explainer = ClassifierExplainer(model, X_test, y_test, 
+                               cats=['Sex', 'Deck', 'Embarked'],
+                               descriptions=feature_descriptions,
+                               labels=['Not survived', 'Survived'])
+
+                               ExAI(explainer).run()
+        </pre>
+      `;
+            }
+
+            overlay.style.display = "flex";
+        }
+        function openModal2(type) {
+            const overlay = document.getElementById("overlay");
+            const content = document.getElementById("modalContent");
+            content.innerHTML = `
+        <h3>Code needed for this Regression Dashboard
+</h3><hr><br><br>
+        <pre>
+from sklearn.ensemble import RandomForestRegressor
+from exai import RegressionExplainer, ExAI
+from exai.datasets import titanic_fare, feature_descriptions
+
+X_train, y_train, X_test, y_test = titanic_fare()
+model = RandomForestRegressor(n_estimators=50, max_depth=10).fit(X_train, y_train)
+
+explainer = RegressionExplainer(model, X_test, y_test, 
+                                cats=['Sex', 'Deck', 'Embarked'], 
+                                descriptions=feature_descriptions,
+                                units="$")
+
+ExAI(explainer).run()
+        </pre>
+      `;
+
+            overlay.style.display = "flex";
+        }
+        function openModal3(type) {
+            const overlay = document.getElementById("overlay");
+            const content = document.getElementById("modalContent");
+            content.innerHTML = `
+        <h3>Code needed for this Multi Classifier Dashboard
+</h3><hr><br><br>
+        <pre>
+from sklearn.ensemble import RandomForestClassifier
+from exai import ClassifierExplainer, ExAI
+from exai.datasets import titanic_embarked, feature_descriptions
+
+X_train, y_train, X_test, y_test = titanic_embarked()
+model = RandomForestClassifier(n_estimators=50, max_depth=10).fit(X_train, y_train)
+
+explainer = ClassifierExplainer(model, X_test, y_test, 
+                                cats=['Sex', 'Deck'], 
+                                descriptions=feature_descriptions,
+                                labels=['Queenstown', 'Southampton', 'Cherbourg'])
+
+ExAI(explainer).run()
+        </pre>
+      `;
+
+            overlay.style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("overlay").style.display = "none";
+        }
+
+        function showLearnMore1() {
+            document.getElementById("learnMoreSection1").style.display = "block";
+            document.getElementById("learnMoreSection2").style.display = "none";
+            document.getElementById("learnMoreSection3").style.display = "none";
+            document.getElementById("learnMoreSection1").scrollIntoView({ behavior: "smooth" });
+        }
+        function showLearnMore2() {
+            document.getElementById("learnMoreSection2").style.display = "block";
+            document.getElementById("learnMoreSection1").style.display = "none";
+            document.getElementById("learnMoreSection3").style.display = "none";
+            document.getElementById("learnMoreSection2").scrollIntoView({ behavior: "smooth" });
+        }
+        function showLearnMore3() {
+            document.getElementById("learnMoreSection3").style.display = "block";
+            document.getElementById("learnMoreSection2").style.display = "none";
+            document.getElementById("learnMoreSection1").style.display = "none";
+            document.getElementById("learnMoreSection3").scrollIntoView({ behavior: "smooth" });
+        }
+    </script>
+
+</body>
+
+</html>
